@@ -1,0 +1,61 @@
+<mxfile host="app.diagrams.net" modified="2026-04-26" agent="Claude" version="21.0.0">
+  <diagram name="RPC Flow" id="rpc">
+    <mxGraphModel dx="1100" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="550" math="0" shadow="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="&lt;b&gt;Request/Reply (RPC) — Communication bidirectionnelle&lt;/b&gt;" style="text;html=1;fontSize=15;align=center;" vertex="1" parent="1">
+          <mxGeometry x="150" y="10" width="600" height="30" as="geometry"/>
+        </mxCell>
+        <!-- Client -->
+        <mxCell id="client" value="&lt;b&gt;RPC Client&lt;/b&gt;&lt;br&gt;fib(10) = ?" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <!-- Server -->
+        <mxCell id="server" value="&lt;b&gt;RPC Server&lt;/b&gt;&lt;br&gt;calcul fib(n)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="700" y="120" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <!-- Queue RPC -->
+        <mxCell id="rpcq" value="&lt;b&gt;rpc_queue&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="370" y="80" width="150" height="40" as="geometry"/>
+        </mxCell>
+        <!-- Reply Queue -->
+        <mxCell id="replyq" value="&lt;b&gt;Queue temporaire&lt;/b&gt;&lt;br&gt;&lt;i&gt;(replyTo)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="370" y="200" width="150" height="50" as="geometry"/>
+        </mxCell>
+        <!-- Etape 1 : requete -->
+        <mxCell id="req" value="① Requête&lt;br&gt;replyTo + correlationId" style="rounded=1;strokeColor=#6c8ebf;strokeWidth=2;fontSize=11;fillColor=#dae8fc;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="200" y="130" as="sourcePoint"/><mxPoint x="370" y="100" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="req2" style="rounded=1;strokeColor=#d79b00;strokeWidth=2;" edge="1" source="rpcq" target="server" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="req2lbl" value="② Deliver" style="text;html=1;fontSize=11;fontColor=#d79b00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="80" width="80" height="20" as="geometry"/>
+        </mxCell>
+        <!-- Calcul -->
+        <mxCell id="calc" value="③ Calcul&lt;br&gt;fib(10) = 55" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="720" y="210" width="120" height="45" as="geometry"/>
+        </mxCell>
+        <!-- Etape 4 : reponse -->
+        <mxCell id="resp" value="④ Réponse + correlationId" style="rounded=1;strokeColor=#b85450;strokeWidth=2;fontSize=11;fillColor=#f8cecc;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="700" y="230" as="sourcePoint"/><mxPoint x="520" y="225" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="resp2" style="rounded=1;strokeColor=#82b366;strokeWidth=2;" edge="1" source="replyq" target="client" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="resp2lbl" value="⑤ Résultat : 55" style="text;html=1;fontSize=11;fontColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="200" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <!-- Properties box -->
+        <mxCell id="propbox" value="&lt;b&gt;Properties AMQP utilisées :&lt;/b&gt;&lt;br&gt;• replyTo = nom de la queue temporaire&lt;br&gt;• correlationId = UUID unique (lie requête ↔ réponse)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="200" y="320" width="500" height="60" as="geometry"/>
+        </mxCell>
+        <!-- Fleche -->
+        <mxCell id="arrowcalc" style="rounded=1;strokeColor=#b85450;strokeWidth=1;dashed=1;" edge="1" source="server" target="calc" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

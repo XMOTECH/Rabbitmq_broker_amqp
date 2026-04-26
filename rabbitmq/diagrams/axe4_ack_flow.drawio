@@ -1,0 +1,66 @@
+<mxfile host="app.diagrams.net" modified="2026-04-26" agent="Claude" version="21.0.0">
+  <diagram name="Ack Flow" id="ack">
+    <mxGraphModel dx="1100" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="950" pageHeight="550" math="0" shadow="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="&lt;b&gt;Flux fiable : Persistance + Acknowledgement + Prefetch&lt;/b&gt;" style="text;html=1;fontSize=15;align=center;" vertex="1" parent="1">
+          <mxGeometry x="175" y="10" width="600" height="30" as="geometry"/>
+        </mxCell>
+        <!-- Colonnes -->
+        <mxCell id="col1" value="&lt;b&gt;Producer&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="55" width="140" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="col2" value="&lt;b&gt;Broker&lt;/b&gt;&lt;br&gt;Queue durable" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="50" width="160" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="col3" value="&lt;b&gt;Consumer&lt;/b&gt;&lt;br&gt;prefetch=1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="50" width="150" height="50" as="geometry"/>
+        </mxCell>
+        <!-- Lignes verticales -->
+        <mxCell id="l1" style="endArrow=none;dashed=1;strokeColor=#6c8ebf;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="120" y="100" as="sourcePoint"/><mxPoint x="120" y="500" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l2" style="endArrow=none;dashed=1;strokeColor=#82b366;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="430" y="100" as="sourcePoint"/><mxPoint x="430" y="500" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l3" style="endArrow=none;dashed=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="745" y="100" as="sourcePoint"/><mxPoint x="745" y="500" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <!-- Message 1 -->
+        <mxCell id="s1" value="basicPublish (PERSISTENT)" style="strokeColor=#6c8ebf;strokeWidth=2;fontSize=11;fillColor=#dae8fc;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="120" y="130" as="sourcePoint"/><mxPoint x="430" y="130" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="s2" value="Sauvegarde sur disque" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="375" y="145" width="140" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" value="deliver (prefetch=1)" style="strokeColor=#82b366;strokeWidth=2;fontSize=11;fillColor=#d5e8d4;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="430" y="200" as="sourcePoint"/><mxPoint x="745" y="200" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="s4" value="Traitement (1s)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="690" y="215" width="120" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="s5" value="basicAck ✓" style="strokeColor=#b85450;strokeWidth=2;fontSize=11;fillColor=#f8cecc;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="745" y="270" as="sourcePoint"/><mxPoint x="430" y="270" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="s6" value="Message supprimé" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="375" y="285" width="140" height="25" as="geometry"/>
+        </mxCell>
+        <!-- Message 2 -->
+        <mxCell id="s7" value="deliver (message suivant)" style="strokeColor=#82b366;strokeWidth=2;fontSize=11;fillColor=#d5e8d4;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="430" y="340" as="sourcePoint"/><mxPoint x="745" y="340" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="s8" value="Traitement (1s)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="690" y="355" width="120" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="s9" value="basicAck ✓" style="strokeColor=#b85450;strokeWidth=2;fontSize=11;fillColor=#f8cecc;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="745" y="410" as="sourcePoint"/><mxPoint x="430" y="410" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <!-- Note -->
+        <mxCell id="note" value="Si le Consumer plante avant l'ack → le message est remis dans la queue" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;shadow=0;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="200" y="460" width="500" height="30" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -36,18 +36,7 @@ Avant AMQP, chaque systeme de messagerie (IBM MQ, ActiveMQ, MSMQ) avait son prop
 
 ### Les 3 couches
 
-```
-+--------------------------------------------------+
-|  Couche Modele (Model Layer)                      |
-|  Exchange, Queue, Binding, Message                |
-+--------------------------------------------------+
-|  Couche Session (Session Layer)                   |
-|  Channel, commandes (basic.publish, basic.ack)    |
-+--------------------------------------------------+
-|  Couche Transport (Transport Layer)               |
-|  Connexion TCP, trames binaires                   |
-+--------------------------------------------------+
-```
+![Couches AMQP](diagrams/axe1_couches_amqp.png)
 
 | Couche | Role | Lien projet |
 |---|---|---|
@@ -57,15 +46,7 @@ Avant AMQP, chaque systeme de messagerie (IBM MQ, ActiveMQ, MSMQ) avait son prop
 
 ### Connexion vs Channel
 
-```
-Application
-    |
-    +-- Connection (1 connexion TCP vers le broker, port 5672)
-           |
-           +-- Channel 1 (operations de publication)
-           +-- Channel 2 (operations de consommation)
-           +-- Channel 3 (autre flux)
-```
+![Connection vs Channel](diagrams/axe1_connection_channel.png)
 
 - **Connection** : une seule connexion TCP par application (couteuse a creer)
 - **Channel** : canal logique leger multiplexe sur la connexion (peu couteux)
@@ -82,9 +63,7 @@ Channel channel = connection.createChannel();     // logique
 
 ### Schema global
 
-```
-Producer --> Exchange --[binding]--> Queue --> Consumer
-```
+![Modele AMQP](diagrams/axe1_modele_amqp.png)
 
 | Entite | Role | Implemente dans |
 |---|---|---|
@@ -110,21 +89,7 @@ Producer --> Exchange --[binding]--> Queue --> Consumer
 
 Un message AMQP est compose de deux parties :
 
-```
-+---------------------------+
-|  Properties (metadata)    |
-|  - content-type           |
-|  - delivery-mode          |
-|  - reply-to               |
-|  - correlation-id         |
-|  - headers                |
-|  - ...                    |
-+---------------------------+
-|  Body (payload)           |
-|  - contenu applicatif     |
-|  - bytes arbitraires      |
-+---------------------------+
-```
+![Structure message AMQP](diagrams/axe1_message_structure.png)
 
 | Property | Role | Utilise dans |
 |---|---|---|
@@ -138,17 +103,7 @@ Un message AMQP est compose de deux parties :
 
 ## Cycle de vie d'un message
 
-```
-1. Producer                    2. Broker                      3. Consumer
-   |                              |                              |
-   |-- basic.publish ------------>|                              |
-   |                              |-- route via exchange         |
-   |                              |-- stocke dans queue          |
-   |                              |-- basic.deliver ------------>|
-   |                              |                              |-- traitement
-   |                              |<--------- basic.ack ---------|
-   |                              |-- supprime de la queue       |
-```
+![Cycle de vie message](diagrams/axe1_cycle_vie_message.png)
 
 | Etape | Commande AMQP | Lien projet |
 |---|---|---|

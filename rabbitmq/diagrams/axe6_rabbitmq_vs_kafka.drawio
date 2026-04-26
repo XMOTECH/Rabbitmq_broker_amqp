@@ -1,0 +1,144 @@
+<mxfile host="app.diagrams.net" modified="2026-04-26" agent="Claude" version="21.0.0">
+  <diagram name="RabbitMQ vs Kafka" id="comparison">
+    <mxGraphModel dx="1400" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="550" math="0" shadow="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="&lt;b&gt;RabbitMQ vs Apache Kafka — Architectures comparées&lt;/b&gt;" style="text;html=1;fontSize=16;align=center;" vertex="1" parent="1">
+          <mxGeometry x="300" y="10" width="600" height="30" as="geometry"/>
+        </mxCell>
+        <!-- === RABBITMQ SIDE === -->
+        <mxCell id="rmqtitle" value="&lt;b&gt;RabbitMQ — Message Broker&lt;/b&gt;" style="text;html=1;fontSize=14;align=center;fontColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="50" y="55" width="500" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="rmqbox" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#6c8ebf;strokeWidth=2;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="85" width="560" height="200" as="geometry"/>
+        </mxCell>
+        <!-- RMQ Producer -->
+        <mxCell id="rmqprod" value="&lt;b&gt;Producer&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="130" width="100" height="40" as="geometry"/>
+        </mxCell>
+        <!-- RMQ Exchange -->
+        <mxCell id="rmqexch" value="&lt;b&gt;Exchange&lt;/b&gt;&lt;br&gt;(routage)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="190" y="110" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <!-- RMQ Queue -->
+        <mxCell id="rmqqueue" value="&lt;b&gt;Queue&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="130" width="100" height="40" as="geometry"/>
+        </mxCell>
+        <!-- RMQ Consumer -->
+        <mxCell id="rmqcons" value="&lt;b&gt;Consumer&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="490" y="130" width="100" height="40" as="geometry"/>
+        </mxCell>
+        <!-- RMQ Arrows -->
+        <mxCell id="ra1" style="rounded=1;strokeColor=#6c8ebf;strokeWidth=2;" edge="1" source="rmqprod" target="rmqexch" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ra2" style="rounded=1;strokeColor=#82b366;strokeWidth=2;" edge="1" source="rmqexch" target="rmqqueue" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ra3" value="push" style="rounded=1;strokeColor=#d79b00;strokeWidth=2;fontSize=10;fontColor=#d79b00;" edge="1" source="rmqqueue" target="rmqcons" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- RMQ Delete note -->
+        <mxCell id="rmqdel" value="Message &lt;b&gt;supprimé&lt;/b&gt; après ack" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="320" y="200" width="180" height="30" as="geometry"/>
+        </mxCell>
+        <!-- RMQ Labels -->
+        <mxCell id="rmqlbl1" value="Routage riche (4 types)" style="text;html=1;fontSize=10;fontColor=#82b366;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="170" y="195" width="140" height="20" as="geometry"/>
+        </mxCell>
+        <!-- === KAFKA SIDE === -->
+        <mxCell id="ktitle" value="&lt;b&gt;Apache Kafka — Event Log&lt;/b&gt;" style="text;html=1;fontSize=14;align=center;fontColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="700" y="55" width="500" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="kbox" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#b85450;strokeWidth=2;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="660" y="85" width="600" height="200" as="geometry"/>
+        </mxCell>
+        <!-- Kafka Producer -->
+        <mxCell id="kprod" value="&lt;b&gt;Producer&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="680" y="150" width="100" height="40" as="geometry"/>
+        </mxCell>
+        <!-- Kafka Topic -->
+        <mxCell id="ktopic" value="&lt;b&gt;Topic&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="830" y="100" width="100" height="35" as="geometry"/>
+        </mxCell>
+        <!-- Partitions -->
+        <mxCell id="part0" value="Partition 0 : [m1][m2][m3][m4]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="950" y="100" width="200" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="part1" value="Partition 1 : [m5][m6][m7]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="950" y="145" width="200" height="30" as="geometry"/>
+        </mxCell>
+        <!-- Kafka Consumer -->
+        <mxCell id="kcons" value="&lt;b&gt;Consumer&lt;/b&gt;&lt;br&gt;Group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="195" width="110" height="50" as="geometry"/>
+        </mxCell>
+        <!-- Offset -->
+        <mxCell id="offset" value="↑ offset" style="text;html=1;fontSize=10;fontColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="170" width="50" height="20" as="geometry"/>
+        </mxCell>
+        <!-- Kafka Arrows -->
+        <mxCell id="ka1" style="rounded=1;strokeColor=#6c8ebf;strokeWidth=2;" edge="1" source="kprod" target="ktopic" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ka2" style="rounded=1;strokeColor=#9673a6;strokeWidth=2;" edge="1" source="ktopic" target="part0" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ka3" style="rounded=1;strokeColor=#9673a6;strokeWidth=2;" edge="1" source="ktopic" target="part1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ka4" value="pull" style="rounded=1;strokeColor=#b85450;strokeWidth=2;fontSize=10;fontColor=#b85450;" edge="1" source="part1" target="kcons" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- Kafka Keep note -->
+        <mxCell id="kkeep" value="Message &lt;b&gt;conservé&lt;/b&gt; (rétention)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="940" y="200" width="180" height="30" as="geometry"/>
+        </mxCell>
+        <!-- === BOTTOM COMPARISON === -->
+        <mxCell id="vs" value="&lt;b&gt;VS&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=16;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="155" width="50" height="50" as="geometry"/>
+        </mxCell>
+        <!-- Key differences -->
+        <mxCell id="diff1" value="&lt;b&gt;Push&lt;/b&gt; (broker envoie)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="100" y="320" width="150" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="diff2" value="&lt;b&gt;Pull&lt;/b&gt; (consumer demande)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="800" y="320" width="170" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="diff3" value="Supprimé après ack" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="100" y="365" width="150" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="diff4" value="Conservé (replay possible)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="800" y="365" width="170" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="diff5" value="~50K msg/s, latence &lt; 1ms" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="100" y="410" width="170" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="diff6" value="~1M msg/s, latence ~5-10ms" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="800" y="410" width="180" height="30" as="geometry"/>
+        </mxCell>
+        <!-- Center labels -->
+        <mxCell id="clbl1" value="Livraison" style="text;html=1;fontSize=11;fontColor=#666666;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="500" y="323" width="80" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="clbl2" value="Rétention" style="text;html=1;fontSize=11;fontColor=#666666;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="500" y="368" width="80" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="clbl3" value="Débit" style="text;html=1;fontSize=11;fontColor=#666666;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="500" y="413" width="80" height="20" as="geometry"/>
+        </mxCell>
+        <!-- Connecting lines -->
+        <mxCell id="cl1" style="endArrow=none;strokeColor=#cccccc;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="260" y="335" as="sourcePoint"/><mxPoint x="790" y="335" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="cl2" style="endArrow=none;strokeColor=#cccccc;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="260" y="380" as="sourcePoint"/><mxPoint x="790" y="380" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="cl3" style="endArrow=none;strokeColor=#cccccc;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="275" y="425" as="sourcePoint"/><mxPoint x="790" y="425" as="targetPoint"/></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

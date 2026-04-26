@@ -19,30 +19,11 @@ Comparer deux solutions majeures de messagerie distribuee : **RabbitMQ** (utilis
 
 ## Architecture comparee
 
-### RabbitMQ (ce qu'on a implemente)
+![RabbitMQ vs Kafka](diagrams/axe6_rabbitmq_vs_kafka.png)
 
-```
-Producer --> Exchange --> Binding --> Queue --> Consumer
-                                       |
-                            Message supprime apres ack
-```
+**RabbitMQ** : Producer → Exchange → Binding → Queue → Consumer. Le message est **supprime** apres ack.
 
-- L'exchange route les messages selon des regles (direct, fanout, topic, headers) - **Axe 3**
-- La queue stocke les messages temporairement
-- Le message est **supprime** apres acknowledgement du consumer - **Axe 4**
-
-### Kafka
-
-```
-Producer --> Topic --> Partition 0 : [msg1][msg2][msg3][msg4]
-                       Partition 1 : [msg5][msg6][msg7]
-                                          ^
-                                     offset du Consumer Group
-```
-
-- Le topic est divise en **partitions** (fichiers journaux ordonnes)
-- Les messages sont **conserves** meme apres lecture (retention configurable : heures, jours, indefini)
-- Le consumer avance un **offset** (curseur de lecture)
+**Kafka** : Producer → Topic → Partitions. Les messages sont **conserves** (retention configurable). Le consumer avance un **offset** (curseur de lecture).
 
 ---
 

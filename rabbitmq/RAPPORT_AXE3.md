@@ -10,9 +10,7 @@ Explorer les 4 types d'exchange de RabbitMQ pour maitriser le routage des messag
 
 Dans l'Axe 2, on utilisait l'exchange par defaut (`""`), qui route directement vers une queue nommee. L'Axe 3 introduit des exchanges explicites qui decouplent le producteur de la queue :
 
-```
-Producer  -->  Exchange  -->  Binding  -->  Queue  -->  Consumer
-```
+![Modele AMQP](diagrams/axe1_modele_amqp.png)
 
 Le producteur ne connait jamais la queue : il publie vers un exchange avec une **routing key**. L'exchange applique sa logique de routage pour distribuer le message aux queues liees.
 
@@ -24,12 +22,7 @@ Le producteur ne connait jamais la queue : il publie vers un exchange avec une *
 
 L'exchange route le message vers les queues dont la **binding key correspond exactement** a la routing key du message.
 
-```
-Producer --[severity="error"]--> Exchange Direct
-                                    |
-                        binding key="error" --> Queue A --> Consumer A
-                        binding key="info"  --> Queue B --> Consumer B
-```
+![Exchange Direct](diagrams/axe3_direct_exchange.png)
 
 ### Fichiers implementes
 
@@ -69,13 +62,7 @@ mvn compile exec:java -Pdirect-producer
 
 L'exchange envoie le message a **toutes les queues liees**, sans tenir compte de la routing key. C'est un broadcast.
 
-```
-Producer --[message]--> Exchange Fanout
-                            |
-                            +--> Queue A --> Consumer A
-                            +--> Queue B --> Consumer B
-                            +--> Queue C --> Consumer C
-```
+![Exchange Fanout](diagrams/axe3_fanout_exchange.png)
 
 ### Fichiers implementes
 
@@ -121,13 +108,7 @@ L'exchange route selon un **pattern matching** sur la routing key. La routing ke
 | `*` | Remplace **un seul mot** |
 | `#` | Remplace **zero ou plusieurs mots** |
 
-```
-Producer --[order.europe.created]--> Exchange Topic
-                                        |
-                        "order.europe.*"  --> Queue A (match)
-                        "order.asia.*"    --> Queue B (pas de match)
-                        "order.#"         --> Queue C (match)
-```
+![Exchange Topic](diagrams/axe3_topic_exchange.png)
 
 ### Fichiers implementes
 
@@ -181,12 +162,7 @@ L'exchange route selon les **headers (attributs) du message**, pas selon la rout
 | `all` | **Tous** les headers du binding doivent correspondre |
 | `any` | **Au moins un** header du binding doit correspondre |
 
-```
-Producer --[headers: format=pdf, type=report]--> Exchange Headers
-                                                     |
-                    x-match=all, format=pdf, type=report --> Queue A (match)
-                    x-match=any, format=csv             --> Queue B (pas de match)
-```
+![Exchange Headers](diagrams/axe3_headers_exchange.png)
 
 ### Fichiers implementes
 

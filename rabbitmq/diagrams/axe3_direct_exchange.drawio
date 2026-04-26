@@ -1,0 +1,60 @@
+<mxfile host="app.diagrams.net" modified="2026-04-26" agent="Claude" version="21.0.0">
+  <diagram name="Direct Exchange" id="direct">
+    <mxGraphModel dx="1100" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="450" math="0" shadow="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="&lt;b&gt;Exchange Direct — Routage par correspondance exacte&lt;/b&gt;" style="text;html=1;fontSize=15;align=center;" vertex="1" parent="1">
+          <mxGeometry x="150" y="15" width="600" height="30" as="geometry"/>
+        </mxCell>
+        <!-- Producer -->
+        <mxCell id="prod" value="&lt;b&gt;Producer&lt;/b&gt;&lt;br&gt;severity=&quot;error&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="160" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <!-- Exchange -->
+        <mxCell id="exch" value="&lt;b&gt;Exchange&lt;/b&gt;&lt;br&gt;&lt;i&gt;direct_logs&lt;/i&gt;&lt;br&gt;type: direct" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="270" y="125" width="170" height="130" as="geometry"/>
+        </mxCell>
+        <!-- Queue A -->
+        <mxCell id="qa" value="&lt;b&gt;Queue A&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="530" y="80" width="120" height="45" as="geometry"/>
+        </mxCell>
+        <!-- Queue B -->
+        <mxCell id="qb" value="&lt;b&gt;Queue B&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="530" y="250" width="120" height="45" as="geometry"/>
+        </mxCell>
+        <!-- Consumer A -->
+        <mxCell id="ca" value="&lt;b&gt;Consumer A&lt;/b&gt;&lt;br&gt;(alertes)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="720" y="70" width="140" height="55" as="geometry"/>
+        </mxCell>
+        <!-- Consumer B -->
+        <mxCell id="cb" value="&lt;b&gt;Consumer B&lt;/b&gt;&lt;br&gt;(logs info)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="720" y="245" width="140" height="55" as="geometry"/>
+        </mxCell>
+        <!-- Fleches -->
+        <mxCell id="f1" style="rounded=1;strokeColor=#6c8ebf;strokeWidth=2;" edge="1" source="prod" target="exch" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2" value="binding: &quot;error&quot; ✓" style="rounded=1;strokeColor=#82b366;strokeWidth=2;fontSize=11;fontColor=#82b366;" edge="1" source="exch" target="qa" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f3" value="binding: &quot;info&quot; ✗" style="rounded=1;strokeColor=#999999;strokeWidth=1;dashed=1;fontSize=11;fontColor=#999999;" edge="1" source="exch" target="qb" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f4" style="rounded=1;strokeColor=#b85450;strokeWidth=2;" edge="1" source="qa" target="ca" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f5" style="rounded=1;strokeColor=#999999;strokeWidth=1;dashed=1;" edge="1" source="qb" target="cb" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- Legende -->
+        <mxCell id="leg1" value="→ Message reçu (routing key correspond)" style="text;html=1;fontSize=11;fontColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="530" y="370" width="300" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg2" value="--→ Message non reçu (routing key ne correspond pas)" style="text;html=1;fontSize=11;fontColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="530" y="390" width="350" height="20" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

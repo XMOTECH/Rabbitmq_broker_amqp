@@ -120,18 +120,7 @@ mvn compile exec:java -Pack-producer
 
 ## Schema recapitulatif
 
-```
-Producer                          Broker                         Consumer
-   |                                |                               |
-   |-- basicPublish (persistent) -->|                               |
-   |                                |-- deliver (prefetch=1) ------>|
-   |                                |                               |-- traitement (1s)
-   |                                |<--------- basicAck -----------|
-   |                                |                               |
-   |                                |-- deliver (message suivant) ->|
-   |                                |                               |-- traitement (1s)
-   |                                |<--------- basicAck -----------|
-```
+![Flux Ack et Persistance](diagrams/axe4_ack_flow.png)
 
 ---
 

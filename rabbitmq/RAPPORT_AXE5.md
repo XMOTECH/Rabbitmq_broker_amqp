@@ -14,11 +14,7 @@ Implementer deux patterns de messagerie avances :
 
 Plusieurs consumers (workers) ecoutent la **meme queue**. RabbitMQ distribue les messages entre eux. Combine avec `basicQos(1)`, la charge est equilibree en fonction de la vitesse de chaque worker.
 
-```
-                                    +--> Worker A (taches 1, 3, 5)
-Producer --> Queue "task_queue" ----|
-                                    +--> Worker B (taches 2, 4)
-```
+![Competing Consumers](diagrams/axe5_competing_consumers.png)
 
 ### Fichier implemente
 
@@ -72,14 +68,7 @@ Traitement parallele de taches lourdes : envoi d'emails, generation de PDF, trai
 
 Le client envoie une requete et attend une reponse. Le serveur traite la requete et renvoie le resultat via une queue de retour temporaire.
 
-```
-Client                              Serveur
-  |                                    |
-  |-- requete (replyTo + corrId) ----->|  Queue "rpc_queue"
-  |                                    |-- calcul fib(n)
-  |<--- reponse (corrId) -------------|  Queue temporaire (replyTo)
-  |                                    |
-```
+![RPC Flow](diagrams/axe5_rpc_flow.png)
 
 ### Fichiers implementes
 

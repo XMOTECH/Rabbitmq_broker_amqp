@@ -1,0 +1,43 @@
+<mxfile host="app.diagrams.net" modified="2026-04-26" agent="Claude" version="21.0.0">
+  <diagram name="Competing Consumers" id="competing">
+    <mxGraphModel dx="1100" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="450" math="0" shadow="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="&lt;b&gt;Competing Consumers — Parallelisation du traitement&lt;/b&gt;" style="text;html=1;fontSize=15;align=center;" vertex="1" parent="1">
+          <mxGeometry x="150" y="15" width="600" height="30" as="geometry"/>
+        </mxCell>
+        <!-- Producer -->
+        <mxCell id="prod" value="&lt;b&gt;Producer&lt;/b&gt;&lt;br&gt;5 messages" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="165" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <!-- Queue -->
+        <mxCell id="queue" value="&lt;b&gt;Queue&lt;/b&gt;&lt;br&gt;&lt;i&gt;task_queue&lt;/i&gt;&lt;br&gt;(durable)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="150" width="160" height="80" as="geometry"/>
+        </mxCell>
+        <!-- Worker A -->
+        <mxCell id="wa" value="&lt;b&gt;Worker A&lt;/b&gt;&lt;br&gt;basicQos(1)&lt;br&gt;&lt;br&gt;Tâche 1 (500ms)&lt;br&gt;Tâche 3 (1500ms)&lt;br&gt;Tâche 5 (2500ms)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;shadow=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="560" y="60" width="170" height="130" as="geometry"/>
+        </mxCell>
+        <!-- Worker B -->
+        <mxCell id="wb" value="&lt;b&gt;Worker B&lt;/b&gt;&lt;br&gt;basicQos(1)&lt;br&gt;&lt;br&gt;Tâche 2 (1000ms)&lt;br&gt;Tâche 4 (2000ms)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;shadow=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="560" y="230" width="170" height="120" as="geometry"/>
+        </mxCell>
+        <!-- Fleches -->
+        <mxCell id="f1" style="rounded=1;strokeColor=#6c8ebf;strokeWidth=2;" edge="1" source="prod" target="queue" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2" value="round-robin" style="rounded=1;strokeColor=#d79b00;strokeWidth=2;fontSize=11;fontColor=#d79b00;" edge="1" source="queue" target="wa" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f3" value="fair dispatch" style="rounded=1;strokeColor=#d79b00;strokeWidth=2;fontSize=11;fontColor=#d79b00;" edge="1" source="queue" target="wb" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- Note -->
+        <mxCell id="note" value="Grâce à basicQos(1), un worker lent ne bloque pas les autres.&lt;br&gt;RabbitMQ envoie le message suivant au worker qui a fini en premier." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;shadow=0;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="150" y="390" width="500" height="40" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

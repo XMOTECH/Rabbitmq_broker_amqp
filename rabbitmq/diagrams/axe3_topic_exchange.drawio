@@ -1,0 +1,69 @@
+<mxfile host="app.diagrams.net" modified="2026-04-26" agent="Claude" version="21.0.0">
+  <diagram name="Topic Exchange" id="topic">
+    <mxGraphModel dx="1100" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="950" pageHeight="500" math="0" shadow="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="&lt;b&gt;Exchange Topic — Routage par pattern matching&lt;/b&gt;" style="text;html=1;fontSize=15;align=center;" vertex="1" parent="1">
+          <mxGeometry x="175" y="15" width="600" height="30" as="geometry"/>
+        </mxCell>
+        <!-- Producer -->
+        <mxCell id="prod" value="&lt;b&gt;Producer&lt;/b&gt;&lt;br&gt;key: order.europe.created" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="180" width="190" height="55" as="geometry"/>
+        </mxCell>
+        <!-- Exchange -->
+        <mxCell id="exch" value="&lt;b&gt;Exchange&lt;/b&gt;&lt;br&gt;&lt;i&gt;topic_logs&lt;/i&gt;&lt;br&gt;type: topic" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="150" width="160" height="120" as="geometry"/>
+        </mxCell>
+        <!-- Queue A -->
+        <mxCell id="qa" value="&lt;b&gt;Queue A&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="530" y="70" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <!-- Queue B -->
+        <mxCell id="qb" value="&lt;b&gt;Queue B&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="530" y="190" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <!-- Queue C -->
+        <mxCell id="qc" value="&lt;b&gt;Queue C&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="530" y="310" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <!-- Consumers -->
+        <mxCell id="ca" value="&lt;b&gt;Consumer A&lt;/b&gt;&lt;br&gt;Europe only" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="730" y="60" width="140" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="cb" value="&lt;b&gt;Consumer B&lt;/b&gt;&lt;br&gt;Asia only" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="730" y="185" width="140" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="cc" value="&lt;b&gt;Consumer C&lt;/b&gt;&lt;br&gt;Toutes regions" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="730" y="305" width="140" height="50" as="geometry"/>
+        </mxCell>
+        <!-- Fleches -->
+        <mxCell id="f1" style="rounded=1;strokeColor=#6c8ebf;strokeWidth=2;" edge="1" source="prod" target="exch" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2" value="order.europe.* ✓" style="rounded=1;strokeColor=#82b366;strokeWidth=2;fontSize=11;fontColor=#82b366;" edge="1" source="exch" target="qa" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f3" value="order.asia.* ✗" style="rounded=1;strokeColor=#999999;strokeWidth=1;dashed=1;fontSize=11;fontColor=#999999;" edge="1" source="exch" target="qb" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f4" value="order.# ✓" style="rounded=1;strokeColor=#82b366;strokeWidth=2;fontSize=11;fontColor=#82b366;" edge="1" source="exch" target="qc" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f5" style="rounded=1;strokeColor=#b85450;strokeWidth=2;" edge="1" source="qa" target="ca" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f6" style="rounded=1;strokeColor=#999999;strokeWidth=1;dashed=1;" edge="1" source="qb" target="cb" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f7" style="rounded=1;strokeColor=#b85450;strokeWidth=2;" edge="1" source="qc" target="cc" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- Legende wildcards -->
+        <mxCell id="wc" value="&lt;b&gt;Wildcards :&lt;/b&gt;  *  = un seul mot  |  #  = zéro ou plusieurs mots" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=12;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="220" y="420" width="500" height="35" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

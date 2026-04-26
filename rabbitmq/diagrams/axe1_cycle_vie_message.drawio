@@ -1,0 +1,101 @@
+<mxfile host="app.diagrams.net" modified="2026-04-26" agent="Claude" version="21.0.0">
+  <diagram name="Cycle de vie message" id="lifecycle">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="550" math="0" shadow="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="&lt;b&gt;Cycle de vie d'un message AMQP&lt;/b&gt;" style="text;html=1;fontSize=16;align=center;" vertex="1" parent="1">
+          <mxGeometry x="250" y="10" width="500" height="30" as="geometry"/>
+        </mxCell>
+        <!-- Colonnes -->
+        <mxCell id="col1" value="&lt;b&gt;Producer&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="60" width="150" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="col2" value="&lt;b&gt;Broker&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="60" width="150" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="col3" value="&lt;b&gt;Consumer&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="60" width="150" height="40" as="geometry"/>
+        </mxCell>
+        <!-- Lignes verticales -->
+        <mxCell id="line1" style="endArrow=none;dashed=1;strokeColor=#6c8ebf;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="125" y="100" as="sourcePoint"/>
+            <mxPoint x="125" y="480" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="line2" style="endArrow=none;dashed=1;strokeColor=#82b366;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="425" y="100" as="sourcePoint"/>
+            <mxPoint x="425" y="480" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="line3" style="endArrow=none;dashed=1;strokeColor=#b85450;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="725" y="100" as="sourcePoint"/>
+            <mxPoint x="725" y="480" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <!-- Etape 1 : basic.publish -->
+        <mxCell id="s1" value="&lt;b&gt;basic.publish&lt;/b&gt;" style="rounded=1;strokeColor=#6c8ebf;strokeWidth=2;fontSize=12;fillColor=#dae8fc;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="125" y="140" as="sourcePoint"/>
+            <mxPoint x="425" y="140" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <!-- Etape 2 : route via exchange -->
+        <mxCell id="s2" value="Route via Exchange" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="370" y="170" width="140" height="35" as="geometry"/>
+        </mxCell>
+        <!-- Etape 3 : stocke dans queue -->
+        <mxCell id="s3" value="Stocke dans Queue" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="370" y="220" width="140" height="35" as="geometry"/>
+        </mxCell>
+        <!-- Etape 4 : basic.deliver -->
+        <mxCell id="s4" value="&lt;b&gt;basic.deliver&lt;/b&gt;" style="rounded=1;strokeColor=#82b366;strokeWidth=2;fontSize=12;fillColor=#d5e8d4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="425" y="280" as="sourcePoint"/>
+            <mxPoint x="725" y="280" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <!-- Etape 5 : traitement -->
+        <mxCell id="s5" value="Traitement" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="670" y="310" width="120" height="35" as="geometry"/>
+        </mxCell>
+        <!-- Etape 6 : basic.ack -->
+        <mxCell id="s6" value="&lt;b&gt;basic.ack&lt;/b&gt;" style="rounded=1;strokeColor=#b85450;strokeWidth=2;fontSize=12;fillColor=#f8cecc;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="725" y="370" as="sourcePoint"/>
+            <mxPoint x="425" y="370" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <!-- Etape 7 : supprime -->
+        <mxCell id="s7" value="Message supprimé de la Queue" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="400" width="180" height="35" as="geometry"/>
+        </mxCell>
+        <!-- Numeros -->
+        <mxCell id="n1" value="①" style="text;html=1;fontSize=14;fontColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="115" width="30" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="n2" value="②" style="text;html=1;fontSize=14;fontColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="175" width="30" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="n3" value="③" style="text;html=1;fontSize=14;fontColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="225" width="30" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="n4" value="④" style="text;html=1;fontSize=14;fontColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="550" y="255" width="30" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="n5" value="⑤" style="text;html=1;fontSize=14;fontColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="315" width="30" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="n6" value="⑥" style="text;html=1;fontSize=14;fontColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="550" y="345" width="30" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="n7" value="⑦" style="text;html=1;fontSize=14;fontColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="320" y="405" width="30" height="25" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
