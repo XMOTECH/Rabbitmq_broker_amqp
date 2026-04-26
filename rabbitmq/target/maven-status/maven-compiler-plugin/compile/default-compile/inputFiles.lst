@@ -1,0 +1,16 @@
+C:\Users\bmd tech\Documents\rabbimq-py\java\rabbitmq\src\main\java\com\example\Main.java
+C:\Users\bmd tech\Documents\rabbimq-py\java\rabbitmq\src\main\java\com\example\tutorial\ack\AckConsumer.java
+C:\Users\bmd tech\Documents\rabbimq-py\java\rabbitmq\src\main\java\com\example\tutorial\ack\AckProducer.java
+C:\Users\bmd tech\Documents\rabbimq-py\java\rabbitmq\src\main\java\com\example\tutorial\basic\Consumer.java
+C:\Users\bmd tech\Documents\rabbimq-py\java\rabbitmq\src\main\java\com\example\tutorial\basic\Producer.java
+C:\Users\bmd tech\Documents\rabbimq-py\java\rabbitmq\src\main\java\com\example\tutorial\exchange\DirectConsumer.java
+C:\Users\bmd tech\Documents\rabbimq-py\java\rabbitmq\src\main\java\com\example\tutorial\exchange\DirectProducer.java
+C:\Users\bmd tech\Documents\rabbimq-py\java\rabbitmq\src\main\java\com\example\tutorial\exchange\FanoutConsumer.java
+C:\Users\bmd tech\Documents\rabbimq-py\java\rabbitmq\src\main\java\com\example\tutorial\exchange\FanoutProducer.java
+C:\Users\bmd tech\Documents\rabbimq-py\java\rabbitmq\src\main\java\com\example\tutorial\exchange\HeadersConsumer.java
+C:\Users\bmd tech\Documents\rabbimq-py\java\rabbitmq\src\main\java\com\example\tutorial\exchange\HeadersProducer.java
+C:\Users\bmd tech\Documents\rabbimq-py\java\rabbitmq\src\main\java\com\example\tutorial\exchange\TopicConsumer.java
+C:\Users\bmd tech\Documents\rabbimq-py\java\rabbitmq\src\main\java\com\example\tutorial\exchange\TopicProducer.java
+C:\Users\bmd tech\Documents\rabbimq-py\java\rabbitmq\src\main\java\com\example\tutorial\patterns\RPCClient.java
+C:\Users\bmd tech\Documents\rabbimq-py\java\rabbitmq\src\main\java\com\example\tutorial\patterns\RPCServer.java
+C:\Users\bmd tech\Documents\rabbimq-py\java\rabbitmq\src\main\java\com\example\tutorial\patterns\Worker.java

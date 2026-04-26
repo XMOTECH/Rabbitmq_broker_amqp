@@ -1,0 +1,16 @@
+com\example\tutorial\patterns\Worker.class
+com\example\Main.class
+com\example\tutorial\exchange\TopicConsumer.class
+com\example\tutorial\ack\AckConsumer.class
+com\example\tutorial\exchange\DirectConsumer.class
+com\example\tutorial\exchange\FanoutConsumer.class
+com\example\tutorial\exchange\HeadersConsumer.class
+com\example\tutorial\patterns\RPCServer.class
+com\example\tutorial\basic\Producer.class
+com\example\tutorial\exchange\TopicProducer.class
+com\example\tutorial\ack\AckProducer.class
+com\example\tutorial\exchange\DirectProducer.class
+com\example\tutorial\exchange\FanoutProducer.class
+com\example\tutorial\patterns\RPCClient.class
+com\example\tutorial\basic\Consumer.class
+com\example\tutorial\exchange\HeadersProducer.class
